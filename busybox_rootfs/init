@@ -1,0 +1,14 @@
+#!/bin/sh
+
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+
+echo "=== Minimal BusyBox for Embedded Driver Development ==="
+echo "mdev started."
+
+# 启动 mdev（让 device_create 自动创建 /dev/mydev）
+mdev -s
+
+# 启动 shell
+exec /bin/sh
